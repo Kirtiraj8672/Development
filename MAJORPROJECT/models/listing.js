@@ -28,6 +28,11 @@ const listingSchema = new Schema({
     country: {
         type: String,
     },
+    reviews : [
+            {
+                
+        }
+    ]
 });
 
 const Listing = mongoose.model("Listing", listingSchema);
