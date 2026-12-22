@@ -2,7 +2,13 @@ const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
 const reviewSchema = new Schema({
-    comment :{
+    comment : {
         type : String
+    },
+    rating : {
+        type : Number ,
+    }
+    createdAt : {
+        type : , 
     }
 })
