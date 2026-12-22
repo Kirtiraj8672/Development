@@ -143,9 +143,12 @@ app.delete("/listings/:id", wrapAsync(async (req,res) => {
     res.redirect("/listings");
 }));
 
-//Reviews 
+//Reviews , post route
 
-app.post("/listings/:id/reviews" , )
+app.post("/listings/:id/reviews" , async(req,res) => {
+    
+    
+});
 
 // Catch-all route: Handles requests to undefined routes and throws a 404 error
 app.all( "/{*splat}" , (req, res, next) => {
