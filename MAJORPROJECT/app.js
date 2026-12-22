@@ -43,7 +43,10 @@ const ExpressError = require("./utils/ExpressError");
 //importing joi schema validation
 const{listingSchema} = require("./schema.js");
 
-//requiring 
+//requiring review model , module importing 
+const Review = require("./models/listing");
+
+
 
 
 //root
