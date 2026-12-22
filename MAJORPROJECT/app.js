@@ -163,7 +163,7 @@ app.post("/listings/:id/reviews" , async(req,res) => {
     // console.log("new responce saved");
     // res.send("new review saved");
 
-    res.redirect
+    res.redirect(`/listings/${listing._id}`);
 
     
 });
