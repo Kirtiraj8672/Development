@@ -31,7 +31,8 @@ const listingSchema = new Schema({
     reviews : [
             {
                 type: Schema.Type.ObjectId,
-        }
+                ref: "Review",
+        },
     ]
 });
 
