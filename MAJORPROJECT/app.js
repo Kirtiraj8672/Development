@@ -43,6 +43,8 @@ const ExpressError = require("./utils/ExpressError");
 //importing joi schema validation
 const{listingSchema} = require("./schema.js");
 
+//requiring 
+
 
 //root
 app.get("/" , (req,res) => {
@@ -146,7 +148,7 @@ app.delete("/listings/:id", wrapAsync(async (req,res) => {
 //Reviews , post route
 
 app.post("/listings/:id/reviews" , async(req,res) => {
-    
+
     
 });
 
