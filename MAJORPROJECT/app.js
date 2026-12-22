@@ -151,6 +151,9 @@ app.delete("/listings/:id", wrapAsync(async (req,res) => {
 //Reviews , post route
 
 app.post("/listings/:id/reviews" , async(req,res) => {
+    let listing = await Listing.findById(req.params.id);
+    
+
 
 
     
