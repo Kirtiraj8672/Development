@@ -16,4 +16,4 @@ const reviewSchema = new Schema({
     }
 });
 
-modeule.exports = mongoose.model("Review" , );
+modeule.exports = mongoose.model("Review", reviewSchema);
