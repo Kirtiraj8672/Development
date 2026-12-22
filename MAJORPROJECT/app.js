@@ -44,7 +44,7 @@ const ExpressError = require("./utils/ExpressError");
 const{listingSchema} = require("./schema.js");
 
 //requiring review model , module importing 
-const Review = require("./models/listing");
+const Review = require("./models/review.js");
 
 
 
@@ -151,6 +151,7 @@ app.delete("/listings/:id", wrapAsync(async (req,res) => {
 //Reviews , post route
 
 app.post("/listings/:id/reviews" , async(req,res) => {
+
 
     
 });
