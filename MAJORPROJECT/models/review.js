@@ -7,8 +7,11 @@ const reviewSchema = new Schema({
     },
     rating : {
         type : Number ,
-    }
+        min : 1, 
+        max : 5, 
+    },
     createdAt : {
-        type : , 
+        type : Date,
+        default : Date.now(), //current date will be set as deafult  
     }
 })
