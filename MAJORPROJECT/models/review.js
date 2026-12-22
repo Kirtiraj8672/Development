@@ -14,4 +14,6 @@ const reviewSchema = new Schema({
         type : Date,
         default : Date.now(), //current date will be set as deafult  
     }
-})
+});
+
+modeule.exports = mongoose.model("Review" , );
