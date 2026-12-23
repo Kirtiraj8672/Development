@@ -81,8 +81,10 @@
                             <h5 class="card-title"> Rancho </h5>
                             <p class="card-text"> <%= review.comment %> </p>
                             <p class="card-text mb-3"> <%= review.rating %>Star Rating </p>
-                            <form class="mt-auto" method="">
-                                <button class="btn btn-sm btn-dark"> Delete </button>
+                            <form class="mt-auto" 
+                                method="POST" 
+                                action="/listings/<%= listing._id %>/reviews/<%">
+                                    <button class="btn btn-sm btn-dark"> Delete </button>
                             </form>
                         </div>
                     </div>
