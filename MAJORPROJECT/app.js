@@ -179,7 +179,8 @@ app.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
 
 //delete review route
 app.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
-    let{}
+    let{ id, reviewId} = req.params;
+    await Review.findById
     
 })) 
 
