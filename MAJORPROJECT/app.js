@@ -41,7 +41,7 @@ const wrapAsync = require("./utils/wrapAsync");
 const ExpressError = require("./utils/ExpressError");
 
 //importing joi schema validation
-const{listingSchema} = require("./schema.js");
+const{listingSchema ,reviewSchema} = require("./schema.js");
 
 //requiring review model , module importing 
 const Review = require("./models/review.js");
