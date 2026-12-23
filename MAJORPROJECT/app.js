@@ -162,7 +162,7 @@ app.delete("/listings/:id", wrapAsync(async (req,res) => {
 
 //Reviews , post route
 
-app.post("/listings/:id/reviews" , async(req,res) => {
+app.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
 
@@ -171,14 +171,11 @@ app.post("/listings/:id/reviews" , async(req,res) => {
     await newReview.save();
     await listing.save();
 
-
     // console.log("new responce saved");
     // res.send("new review saved");
 
-    res.redirect(`/listings/${listing._id}`);
-
-    
-});
+    res.redirect(`/listings/${listing._id}`);    
+}));
 
 // Catch-all route: Handles requests to undefined routes and throws a 404 error
 app.all( "/{*splat}" , (req, res, next) => {
