@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
 //review module requiring 
-const Review = required
+const Review = require("./review.js");
 
 const listingSchema = new Schema({
     title: {
@@ -41,6 +41,7 @@ const listingSchema = new Schema({
 });
 
 listingSchema.post("findOneAndDelete", async (listing) => {
+    await 
 
 })
 
