@@ -178,7 +178,10 @@ app.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
 }));
 
 //delete review route
-app.delete("/listings/:id/reviews/:review:id") 
+app.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
+    let{}
+    
+})) 
 
 // Catch-all route: Handles requests to undefined routes and throws a 404 error
 app.all( "/{*splat}" , (req, res, next) => {
