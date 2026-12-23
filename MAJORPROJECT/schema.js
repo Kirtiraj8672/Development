@@ -13,4 +13,8 @@ module.exports.listingSchema = Joi.object({
     }).required()
 });
 
-module.exports.reviewSchema = joi.object()
+module.exports.reviewSchema = joi.object({
+    review: Joi.object({
+        rating.Joi.number()
+    })
+})
