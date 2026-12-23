@@ -1,5 +1,9 @@
+//mongoose 
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
+
+//review module requiring 
+const Review = required
 
 const listingSchema = new Schema({
     title: {
@@ -36,8 +40,8 @@ const listingSchema = new Schema({
     ]
 });
 
-listingSchema.post("findOneAndDelete", async ()=> {
-    
+listingSchema.post("findOneAndDelete", async (listing) => {
+
 })
 
 const Listing = mongoose.model("Listing", listingSchema);
