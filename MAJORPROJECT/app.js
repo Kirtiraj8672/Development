@@ -182,7 +182,7 @@ app.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
     let{ id, reviewId} = req.params;
     await Review.findById(reviewId);
 
-    res.redirect(`/listings/${id}`);
+    res.redirect(`/listings/${id}`); 
     
 })) 
 
