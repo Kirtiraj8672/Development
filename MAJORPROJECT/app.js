@@ -41,7 +41,7 @@ const wrapAsync = require("./utils/wrapAsync");
 const ExpressError = require("./utils/ExpressError");
 
 //importing joi schema validation
-const{listingSchema ,reviewSchema} = require("./schema.js");
+const{listingSchema,reviewSchema} = require("./schema.js");
 
 //requiring review model , module importing 
 const Review = require("./models/review.js");
@@ -57,6 +57,18 @@ app.get("/" , (req,res) => {
 //validation of schema in middleware form 
 
 const validateListing = (req , res , next) => {
+    let {error} = listingSchema.validate(req.body);
+        if(error){
+            let errMsg = error.details.map((el) => el.message).join(",");
+            throw new ExpressError(400,errMsg);
+        }else{
+            next();
+        }
+}
+
+//validation of review in middleware form 
+
+const validateReview = (req , res , next) => {
     let {error} = listingSchema.validate(req.body);
         if(error){
             let errMsg = error.details.map((el) => el.message).join(",");
