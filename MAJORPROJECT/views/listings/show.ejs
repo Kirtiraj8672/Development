@@ -70,7 +70,7 @@
         <p><%= listing.reviews %></p>
         <ul>
             <%= for(review of listing.reviews) {%>
-                <li> <%= review.comment %></li>
+                <li> <%= review.comment %> , <%= review.rating %></li>
 
 
             <%= } %>
