@@ -41,7 +41,8 @@ const listingSchema = new Schema({
 });
 
 listingSchema.post("findOneAndDelete", async (listing) => {
-    await Review.deleteMany({reviews : {$in:}})
+    if(listing){
+    await Review.deleteMany({_id : {$in:  listing.reviews}});
 
 })
 
