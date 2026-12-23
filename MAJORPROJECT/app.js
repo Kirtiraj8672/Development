@@ -184,7 +184,7 @@ app.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
 
     res.redirect(`/listings/${id}`); 
     
-})) 
+}));
 
 // Catch-all route: Handles requests to undefined routes and throws a 404 error
 app.all( "/{*splat}" , (req, res, next) => {
