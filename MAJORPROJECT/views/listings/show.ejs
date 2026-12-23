@@ -74,17 +74,18 @@
             <% } %>
         </ul> -->
         <div class="row row-cols-1 row-cols-md-2 g-3">
-
-        </div>
             <% for(review of listing.reviews){ %>
-                <div class="card col-5 ms-3 mb-3">
-                    <div class="card-body">
-                        <h5 class="card-title">Rancho</h5>
-                        <p class="card-text"><%= review.comment %></p>
-                        <p class="card-text"><%= review.rating %>Star Rating</p>
-                    </div> 
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Rancho</h5>
+                            <p class="card-text"><%= review.comment %></p>
+                            <p class="card-text"><%= review.rating %>Star Rating</p>
+                        </div>
+                    </div>
                 </div>
             <% } %>
         </div>
+    </div>
 
 </body>
