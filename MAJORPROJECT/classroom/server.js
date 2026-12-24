@@ -11,7 +11,6 @@ const posts = require("./routes/post.js")
 app.use("/posts" , posts);
 
 app.get("/getcookies" , (req,res) => {
-    res.cookie("greet" , "Hello");
     res.cookie("greet" , "Namaste");
     res.cookie("Madein" , "India");
     res.send("sent you some cookies");
