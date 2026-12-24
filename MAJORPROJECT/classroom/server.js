@@ -10,8 +10,9 @@ app.use("/users" , users);
 const posts = require("./routes/post.js") 
 app.use("/posts" , posts);
 
-app.get("/getcookies" , (req,res)=> {
-    
+app.get("/getcookies" , (req,res) => {
+    res.cookie("greet" , "Hello");
+    res.send("sent you some cookies");
 })
 
 app.get("/" , (req,res)=>{
