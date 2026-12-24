@@ -3,25 +3,25 @@ const router = express.Router();
 
 
 //index route 
-app.get("/listings" , wrapAsync(async (req,res) => {
+router.get("/listings" , wrapAsync(async (req,res) => {
     const allListings = await Listing.find({});
     res.render("listings/index.ejs" , {allListings});
 }));
 
 //new route
-app.get("/listings/new" , (req,res) => {
+router.get("/listings/new" , (req,res) => {
     res.render("listings/new.ejs");
 });
 
 //show route 
-app.get("/listings/:id" , wrapAsync(async(req,res) => {
+router.get("/listings/:id" , wrapAsync(async(req,res) => {
     let {id} = req.params;
     const listing = await Listing.findById(id).populate("reviews");
     res.render("listings/show.ejs" , {listing});
 }));
 
 // Create route
-app.post("/listings",validateListing, wrapAsync(async (req, res) => {
+router.post("/listings",validateListing, wrapAsync(async (req, res) => {
         //due to client mistake server can not handle this error 
         // if(!req.body.listing){
         //     throw new ExpressError(400, "send valid data for listing "); 
@@ -41,14 +41,14 @@ app.post("/listings",validateListing, wrapAsync(async (req, res) => {
     ));
     
 //edit route 
-app.get("/listings/:id/edit" , wrapAsync(async (req,res) => {
+router.get("/listings/:id/edit" , wrapAsync(async (req,res) => {
     let{id} = req.params;
     const listing =await Listing.findById(id);
     res.render("listings/edit.ejs" , {listing});
 }));
 
 //update route 
-app.put("/listings/:id" ,validateListing, wrapAsync(async(req,res) => {
+router.put("/listings/:id" ,validateListing, wrapAsync(async(req,res) => {
 
 
     // //due to client mistake server can not handle this error 
@@ -63,7 +63,7 @@ app.put("/listings/:id" ,validateListing, wrapAsync(async(req,res) => {
 }));
 
 //DELETE ROUTE 
-app.delete("/listings/:id", wrapAsync(async (req,res) => {
+router.delete("/listings/:id", wrapAsync(async (req,res) => {
     let {id} = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);   
     console.log(deletedListing);
@@ -72,7 +72,7 @@ app.delete("/listings/:id", wrapAsync(async (req,res) => {
 
 //Reviews , post review route
 
-app.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
+router.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
 
@@ -88,7 +88,7 @@ app.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
 }));
 
 //delete review route
-app.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
+router.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
     let{ id, reviewId} = req.params;
 
     await Listing.findByIdAndUpdate(id , {$pull: {reviews : reviewId}});
