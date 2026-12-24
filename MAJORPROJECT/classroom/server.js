@@ -2,6 +2,8 @@
 const express = require("express");
 const app = express();
 
+//requiring routes 
+
 
 app.get("/" , (req,res)=>{
     res.send("hi , i am root");

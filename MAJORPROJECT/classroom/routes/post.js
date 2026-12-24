@@ -23,3 +23,5 @@ router.post("/posts" ,(req,res) => {
 router.delete("/posts/:id", (req,res) => {
     res.send("delete for postsid ")
 });
+
+module.exports = router;
