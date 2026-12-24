@@ -47,7 +47,7 @@ const{listingSchema,reviewSchema} = require("./schema.js");
 const Review = require("./models/review.js");
 
 //requiring listing route 
-
+const listings = require("./")
 
 
 

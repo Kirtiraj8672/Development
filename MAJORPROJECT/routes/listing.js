@@ -97,3 +97,5 @@ router.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
     res.redirect(`/listings/${id}`); 
     
 }));
+
+module.exports = router;
