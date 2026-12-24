@@ -1,12 +1,15 @@
 const express = require("express");
 const router = express.Router();
 
+//module importing 
+const Listing = require("../models/listing");
+
 //importing wrapAsync and ExpressError from util
-const wrapAsync = require("./utils/wrapAsync");
-const ExpressError = require("./utils/ExpressError");
+const wrapAsync = require("../utils/wrapAsync");
+const ExpressError = require("../utils/ExpressError");
 
 //importing joi schema validation
-const{listingSchema,reviewSchema} = require("./schema.js");
+const{listingSchema,reviewSchema} = require("../schema.js");
 
 
 
