@@ -2,9 +2,14 @@
 const express = require("express");
 const app = express();
 
-//requiring routes 
+//requiring user routes 
 const users = require("./routes/user.js") 
 app.use("/" , users);
+
+//requiring post routes 
+const users = require("./routes/post.js") 
+app.use("/" , posts);
+
 
 app.get("/" , (req,res)=>{
     res.send("hi , i am root");
