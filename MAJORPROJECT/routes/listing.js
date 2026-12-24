@@ -3,6 +3,7 @@ const router = express.Router();
 
 //module importing 
 const Listing = require("../models/listing");
+const Review = require("../models/review.js");
 
 //importing wrapAsync and ExpressError from util
 const wrapAsync = require("../utils/wrapAsync");
