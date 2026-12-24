@@ -47,8 +47,10 @@ const{listingSchema,reviewSchema} = require("./schema.js");
 const Review = require("./models/review.js");
 
 //requiring listing route 
-const listings = require("./")
+const listings = require("./routes/listing.js");
 
+//using listing 
+app.use("/listings")
 
 
 
@@ -94,6 +96,7 @@ const validateReview = (req , res , next) => {
 //    console.log("Sample was saved ");
 //    res.send("successful testing");
 // })
+
 
 
 // Catch-all route: Handles requests to undefined routes and throws a 404 error
