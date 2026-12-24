@@ -14,7 +14,7 @@ app.get("/users" ,(req,res) => {
 
 //Show - users 
 app.get("/users/:id" ,(req,res) => {
-    res.send("get for show users");("")
+    res.send("get for show users");
 });
 
 //Show - users 
