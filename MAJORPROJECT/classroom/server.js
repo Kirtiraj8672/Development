@@ -4,11 +4,11 @@ const app = express();
 
 //requiring user routes 
 const users = require("./routes/user.js") 
-app.use("/" , users);
+app.use("/users" , users);
 
 //requiring post routes 
 const posts = require("./routes/post.js") 
-app.use("/" , posts);
+app.use("/posts" , posts);
 
 
 app.get("/" , (req,res)=>{
