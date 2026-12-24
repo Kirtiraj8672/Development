@@ -7,7 +7,7 @@ const users = require("./routes/user.js")
 app.use("/" , users);
 
 //requiring post routes 
-const users = require("./routes/post.js") 
+const posts = require("./routes/post.js") 
 app.use("/" , posts);
 
 
