@@ -23,7 +23,7 @@ app.post("/users" ,(req,res) => {
 });
 
 //delete - users 
-app.delete()
+app.delete("")
 
 app.listen(3000 , () => {
     console.log("server is listening to 3000");
