@@ -50,7 +50,7 @@ const Review = require("./models/review.js");
 const listings = require("./routes/listing.js");
 
 //using listing 
-app.use("/listings")
+app.use("/listings", listings);
 
 
 

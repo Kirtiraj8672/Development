@@ -3,25 +3,25 @@ const router = express.Router();
 
 
 //index route 
-router.get("/listings" , wrapAsync(async (req,res) => {
+router.get("/" , wrapAsync(async (req,res) => {
     const allListings = await Listing.find({});
     res.render("listings/index.ejs" , {allListings});
 }));
 
 //new route
-router.get("/listings/new" , (req,res) => {
+router.get("/new" , (req,res) => {
     res.render("listings/new.ejs");
 });
 
 //show route 
-router.get("/listings/:id" , wrapAsync(async(req,res) => {
+router.get("/:id" , wrapAsync(async(req,res) => {
     let {id} = req.params;
     const listing = await Listing.findById(id).populate("reviews");
     res.render("listings/show.ejs" , {listing});
 }));
 
 // Create route
-router.post("/listings",validateListing, wrapAsync(async (req, res) => {
+router.post("/",validateListing, wrapAsync(async (req, res) => {
         //due to client mistake server can not handle this error 
         // if(!req.body.listing){
         //     throw new ExpressError(400, "send valid data for listing "); 
@@ -41,7 +41,7 @@ router.post("/listings",validateListing, wrapAsync(async (req, res) => {
     ));
     
 //edit route 
-router.get("/listings/:id/edit" , wrapAsync(async (req,res) => {
+router.get("/:id/edit" , wrapAsync(async (req,res) => {
     let{id} = req.params;
     const listing =await Listing.findById(id);
     res.render("listings/edit.ejs" , {listing});
