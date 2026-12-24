@@ -1,5 +1,5 @@
 const express = require("express");
-const router = express.Router();
+const router = express.Router({ mergeParams: true });
 
 //importing wrapAsync and ExpressError from util
 const wrapAsync = require("../utils/wrapAsync");
