@@ -61,7 +61,8 @@ app.use("/listings/:id/reviews",reviews);
 //root
 app.get("/" , (req,res) => {
     res.send("hi i am groot");
-})
+});
+
 //test route 
 // app.get("/testListing" , async(req,res) => {
 //     let sampleListing = new Listing({
