@@ -48,7 +48,7 @@ router.get("/:id/edit" , wrapAsync(async (req,res) => {
 }));
 
 //update route 
-router.put("/listings/:id" ,validateListing, wrapAsync(async(req,res) => {
+router.put("/:id" ,validateListing, wrapAsync(async(req,res) => {
 
 
     // //due to client mistake server can not handle this error 
@@ -63,7 +63,7 @@ router.put("/listings/:id" ,validateListing, wrapAsync(async(req,res) => {
 }));
 
 //DELETE ROUTE 
-router.delete("/listings/:id", wrapAsync(async (req,res) => {
+router.delete("/:id", wrapAsync(async (req,res) => {
     let {id} = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);   
     console.log(deletedListing);
@@ -72,7 +72,7 @@ router.delete("/listings/:id", wrapAsync(async (req,res) => {
 
 //Reviews , post review route
 
-router.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
+router.post("/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
 
@@ -88,7 +88,7 @@ router.post("/listings/:id/reviews" ,validateReview, wrapAsync( async(req,res) =
 }));
 
 //delete review route
-router.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
+router.delete("/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
     let{ id, reviewId} = req.params;
 
     await Listing.findByIdAndUpdate(id , {$pull: {reviews : reviewId}});
