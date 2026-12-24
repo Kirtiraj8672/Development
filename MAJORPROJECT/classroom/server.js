@@ -3,7 +3,7 @@ const express = require("express");
 const app = express();
 
 //requiring routes 
-
+const users - require("./routes/user.js") 
 
 app.get("/" , (req,res)=>{
     res.send("hi , i am root");
