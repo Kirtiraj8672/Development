@@ -23,3 +23,5 @@ router.post("/users" ,(req,res) => {
 router.delete("/users/:id", (req,res) => {
     res.send("delete for userid ")
 });
+
+module.exports = router;
