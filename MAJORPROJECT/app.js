@@ -49,6 +49,9 @@ const Review = require("./models/review.js");
 //requiring listing route 
 const listings = require("./routes/listing.js");
 
+//requiring review route 
+const reviews = require("./routes/review.js");
+
 //using listing 
 app.use("/listings", listings);
 app.use("/listing/:id/reviews",reviews);
