@@ -1,26 +1,25 @@
 //express
 const express = require("express");
-const app = express();
-
+const router = express.Router();
 
 //posts
 
 //Index - posts 
-app.get("/posts" ,(req,res) => {
+router.get("/posts" ,(req,res) => {
     res.send("get for post");
 });
 
 //Show - posts
-app.get("/posts/:id" ,(req,res) => {
+router.get("/posts/:id" ,(req,res) => {
     res.send("get for show posts id");
 });
 
 //Show - posts 
-app.post("/posts" ,(req,res) => {
+router.post("/posts" ,(req,res) => {
     res.send("POST for posts");
 });
 
 //delete - posts 
-app.delete("/posts/:id", (req,res) => {
+router.delete("/posts/:id", (req,res) => {
     res.send("delete for postsid ")
 });
