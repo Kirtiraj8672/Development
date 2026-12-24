@@ -18,10 +18,12 @@ app.get("/users/:id" ,(req,res) => {
 });
 
 //Show - users 
-app.post("/users/" ,(req,res) => {
-    res.send("get for show users");
+app.post("/users" ,(req,res) => {
+    res.send("POST for users");
 });
 
+//delete - users 
+app.delete()
 
 app.listen(3000 , () => {
     console.log("server is listening to 3000");
