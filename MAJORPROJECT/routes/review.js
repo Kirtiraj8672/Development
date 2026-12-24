@@ -5,7 +5,7 @@ const router = express.Router();
 
 //Reviews , post review route
 
-router.post("/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
+router.post("/reviews" ,validateReview, wrapAsync( async(req,res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
 
@@ -21,7 +21,7 @@ router.post("/:id/reviews" ,validateReview, wrapAsync( async(req,res) => {
 }));
 
 //delete review route
-router.delete("/:id/reviews/:reviewId" , wrapAsync(async (req,res) => {
+router.delete("/:reviewId" , wrapAsync(async (req,res) => {
     let{ id, reviewId} = req.params;
 
     await Listing.findByIdAndUpdate(id , {$pull: {reviews : reviewId}});

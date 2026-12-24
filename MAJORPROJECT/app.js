@@ -51,6 +51,7 @@ const listings = require("./routes/listing.js");
 
 //using listing 
 app.use("/listings", listings);
+app.use("/listing/:id/reviews",reviews);
 
 
 
