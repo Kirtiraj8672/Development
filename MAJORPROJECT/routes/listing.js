@@ -1,6 +1,12 @@
 const express = require("express");
 const router = express.Router();
 
+//importing wrapAsync and ExpressError from util
+const wrapAsync = require("./utils/wrapAsync");
+const ExpressError = require("./utils/ExpressError");
+
+//importing joi schema validation
+const{listingSchema,reviewSchema} = require("./schema.js");
 
 //index route 
 router.get("/" , wrapAsync(async (req,res) => {
