@@ -10,6 +10,9 @@ app.use("/users" , users);
 const posts = require("./routes/post.js") 
 app.use("/posts" , posts);
 
+app.get("/getcookies" , (req,res)=> {
+    
+})
 
 app.get("/" , (req,res)=>{
     res.send("hi , i am root");
