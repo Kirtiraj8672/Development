@@ -51,6 +51,13 @@ router.get("/new" , (req,res) => {
     res.render("listings/new.ejs");
 });
 
+//edit route 
+router.get("/:id/edit" , wrapAsync(async (req,res) => {
+    let{id} = req.params;
+    const listing =await Listing.findById(id);
+    res.render("listings/edit.ejs" , {listing});
+}));
+
 //show route 
 router.get("/:id" , wrapAsync(async(req,res) => {
     let {id} = req.params;
@@ -78,12 +85,7 @@ router.post("/",validateListing, wrapAsync(async (req, res) => {
         }
     ));
     
-//edit route 
-router.get("/:id/edit" , wrapAsync(async (req,res) => {
-    let{id} = req.params;
-    const listing =await Listing.findById(id);
-    res.render("listings/edit.ejs" , {listing});
-}));
+
 
 //update route 
 router.put("/:id" ,validateListing, wrapAsync(async(req,res) => {
