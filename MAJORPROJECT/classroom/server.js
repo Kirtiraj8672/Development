@@ -7,10 +7,22 @@ app.get("/" , (req,res)=>{
     res.send("hi , i am root");
 });
 
-//users 
+//Index - users 
 app.get("/users" ,(req,res) => {
-    
-})
+    res.send("get for users");
+});
+
+//Show - users 
+app.get("/users/:id" ,(req,res) => {
+    res.send("get for show users");
+});
+
+//Show - users 
+app.post("/users/" ,(req,res) => {
+    res.send("get for show users");
+});
+
+
 app.listen(3000 , () => {
     console.log("server is listening to 3000");
 })
