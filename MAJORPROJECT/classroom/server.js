@@ -16,10 +16,13 @@ app.use("/posts" , posts);
 
 //express session 
 const session = require("express-session");
-app.use(session({ secret : "mysupersecretstring" }));
+app.use(session({ secret : "mysupersecretstring",
+                        resave: false,
+                        saveUninitialized: true
+ }));
 
 app.get("/reqcount" ,(req,res) => {
-    res.send(`you have sen`)
+    res.send(`you have sent a request x times`);
 });
 
 //test route  (Session)
