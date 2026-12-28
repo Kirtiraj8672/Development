@@ -18,7 +18,7 @@ app.use(cookieParser("secretcode"));
 //signed cookie 
 app.get("/getsignedcookie",(req,res) => {
     res.cookie("Made-In" , "Indian",{signed : true});
-    
+    res.send("signed cookie send ")
 })
 
 app.get("/getcookies" , (req,res) => {
