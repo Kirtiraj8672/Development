@@ -12,12 +12,13 @@ app.use("/posts" , posts);
 
 //using cookies parser 
 const cookieParser = require("cookie-parser");
-app.use(cookieParser());
+app.use(cookieParser("secretcode"));
 
 
 //signed cookie 
 app.get("/getsignedcookie",(req,res) => {
     res.cookie("Made-In" , "Indian",{signed : true});
+    
 })
 
 app.get("/getcookies" , (req,res) => {
