@@ -14,12 +14,10 @@ app.use("/users" , users);
 const posts = require("./routes/post.js") 
 app.use("/posts" , posts);
 
+
 //express session 
 const session = require("express-session");
-app.use(session({
-    secret : "mysupersecretstring",
-    resave: false,
-    saveUninitialized: true                        
+app.use(session(                      
  }));
 
 app.get("/reqcount" ,(req,res) => {
