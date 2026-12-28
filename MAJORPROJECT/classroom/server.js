@@ -18,7 +18,8 @@ app.use("/posts" , posts);
 const session = require("express-session");
 app.use(session({
     secret : "mysupersecretstring",
-                        
+    resave: false,
+    saveUninitialized: true                        
  }));
 
 app.get("/reqcount" ,(req,res) => {
