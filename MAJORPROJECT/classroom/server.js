@@ -24,20 +24,22 @@ const sessionOptions={
 const session = require("express-session");
 app.use(session(sessionOptions));
 
+// Register route
+app.get("/register", (req, res) => {
+    let { name = "anonymous" } = req.query;
 
-
-//session storing and using 
-app.get("/register" , (req,res) => {
-    let{name = "anonymous"} = req.query;
     req.session.name = name;
-    res.redirect("/hello");
+
     console.log(req.session.name);
-    res.send(name);
+
+    res.redirect("/hello");
 });
 
-app.get("/hello" ,(req,res) => {
+// Hello route
+app.get("/hello", (req, res) => {
     res.send(`hello ${req.session.name}`);
-})
+});
+
 
 
 app.get("/reqcount" ,(req,res) => {
