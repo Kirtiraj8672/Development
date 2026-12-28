@@ -2,6 +2,10 @@
 const express = require("express");
 const app = express();
 
+//using cookies parser 
+const cookieParser = require("cookie-parser");
+app.use(cookieParser("secretcode")); //this "secret code help to verify cookie signature"
+
 //requiring user routes 
 const users = require("./routes/user.js") 
 app.use("/users" , users);
@@ -10,9 +14,7 @@ app.use("/users" , users);
 const posts = require("./routes/post.js") 
 app.use("/posts" , posts);
 
-//using cookies parser 
-const cookieParser = require("cookie-parser");
-app.use(cookieParser("secretcode")); //this "secret code help to verify cookie signature"
+
 
 
 //signed cookie 
