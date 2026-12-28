@@ -10,6 +10,10 @@ app.use("/users" , users);
 const posts = require("./routes/post.js") 
 app.use("/posts" , posts);
 
+//using cookies parser 
+const cookieParser = require("cookie-parser");
+
+
 app.get("/getcookies" , (req,res) => {
     res.cookie("greet" , "Namaste");
     res.cookie("Madein" , "India");
