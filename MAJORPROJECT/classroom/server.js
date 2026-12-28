@@ -30,8 +30,6 @@ app.use(session(sessionOptions));
 app.get("/register" , (req,res) => {
     let{name} = req.query;
     res.send(name);
-
-
 });
 
 
