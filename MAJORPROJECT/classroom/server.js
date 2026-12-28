@@ -28,7 +28,7 @@ app.use(session(sessionOptions));
 
 //session storing and using 
 app.get("/register" , (req,res) => {
-    let{name} = req.query;
+    let{name = "anonymous"} = req.query;
     res.send(name);
 });
 
