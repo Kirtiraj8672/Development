@@ -32,7 +32,9 @@ app.get("/register" , (req,res) => {
     res.send(name);
 });
 
-app.get("/hello")
+app.get("/hello" ,(req,res) => {
+    res.send(`hello`);
+})
 
 
 app.get("/reqcount" ,(req,res) => {
