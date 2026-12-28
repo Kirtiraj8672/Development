@@ -21,8 +21,8 @@ app.get("/getcookies" , (req,res) => {
 })
 
 app.get("/greet" , (req,res) => {
-    let {name = "anonym" }= req.cookies;
-
+    let {name = "anonymous" }= req.cookies;
+    res.send(`hi ${name}`);
 })
 
 
