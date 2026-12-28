@@ -23,7 +23,13 @@ app.use(session({
  }));
 
 app.get("/reqcount" ,(req,res) => {
-    req.session.count = 1;
+    if(req.session.count){
+        
+
+    } else {
+        req.session.count = 1;
+    }
+    
     res.send(`you sent a request ${req.session.count}times`);
 });
 
