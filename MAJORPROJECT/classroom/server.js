@@ -12,14 +12,16 @@ app.use("/posts" , posts);
 
 //using cookies parser 
 const cookieParser = require("cookie-parser");
-app.use(cookieParser("secretcode"));
+app.use(cookieParser("secretcode")); //this "secret code help to verify cookie signature"
 
 
 //signed cookie 
 app.get("/getsignedcookie",(req,res) => {
     res.cookie("Made-In" , "Indian",{signed : true});
     res.send("signed cookie send ")
-})
+});
+
+//
 
 app.get("/getcookies" , (req,res) => {
     res.cookie("greet" , "Namaste");
