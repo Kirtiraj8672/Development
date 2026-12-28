@@ -27,7 +27,11 @@ app.use(session(sessionOptions));
 
 
 //session storing and using 
-app.use
+app.get("/register" , (req,res) => {
+    
+});
+
+
 app.get("/reqcount" ,(req,res) => {
     if(req.session.count){
         req.session.count++;
