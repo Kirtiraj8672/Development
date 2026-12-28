@@ -24,6 +24,7 @@ app.get("/getsignedcookie",(req,res) => {
 //this route will be used to verify signed cookie
 app.get("/verify" , (req,res) =>{
     console.log(req.signedCookies);
+    res.send("verified");
 });
 
 app.get("/getcookies" , (req,res) => {
