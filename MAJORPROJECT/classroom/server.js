@@ -17,12 +17,17 @@ app.use("/posts" , posts);
 const sessionOptions={
     secret : "mysupersecretstring",
     resave: false,
-    saveUninitialized: true  
+    saveUninitialized: true       
 };
+
 //express session 
 const session = require("express-session");
 app.use(session(sessionOptions));
 
+
+
+//session storing and using 
+app.use
 app.get("/reqcount" ,(req,res) => {
     if(req.session.count){
         req.session.count++;
