@@ -32,6 +32,8 @@ app.get("/register" , (req,res) => {
     res.send(name);
 });
 
+app.get("/hello")
+
 
 app.get("/reqcount" ,(req,res) => {
     if(req.session.count){
