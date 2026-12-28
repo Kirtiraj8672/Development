@@ -16,7 +16,9 @@ app.use(cookieParser());
 
 
 //signed cookie 
-
+app.get("/getsignedcookie",(req,res) => {
+    res.cookie("made-in" , )
+})
 
 app.get("/getcookies" , (req,res) => {
     res.cookie("greet" , "Namaste");
