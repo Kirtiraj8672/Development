@@ -15,12 +15,12 @@ const posts = require("./routes/post.js")
 app.use("/posts" , posts);
 
 //express session 
-const session = required("express-session");
+const session = require("express-session");
 app.use(session({ secret : "mysupersecretstring" }));
 
 //test route  (Session)
 app.get("/test" , (req,res) => {
-    
+    res.send("test successful!!!!");
 });
 
 
