@@ -30,6 +30,7 @@ app.use(session(sessionOptions));
 app.get("/register" , (req,res) => {
     let{name = "anonymous"} = req.query;
     req.session.name = name;
+    res.redirect("/hello")
     console.log(req.session.name);
     res.send(name);
 });
