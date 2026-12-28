@@ -20,6 +20,11 @@ app.get("/getcookies" , (req,res) => {
     res.send("sent you some cookies");
 })
 
+app.get("/greet" , (req,res) => {
+    
+})
+
+
 app.get("/" , (req,res)=>{
     console.dir(req.cookies);
     res.send("hi , i am root");
