@@ -20,6 +20,7 @@ app.get("/getcookies" , (req,res) => {
     res.send("sent you some cookies");
 })
 
+//sample of checking a cookie added via browser 
 app.get("/greet" , (req,res) => {
     let {name = "anonymous" }= req.cookies;
     res.send(`hi ${name}`);
