@@ -24,7 +24,7 @@ app.use(session({
 
 app.get("/reqcount" ,(req,res) => {
     if(req.session.count){
-        
+        req.session.count++;
 
     } else {
         req.session.count = 1;
