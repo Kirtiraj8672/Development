@@ -23,7 +23,8 @@ app.use(session({
  }));
 
 app.get("/reqcount" ,(req,res) => {
-    res.send(`you have sent a request x times`);
+    req.session.count = 1;
+    res.send(`you sent a request ${req.session.count}times`);
 });
 
 //test route  (Session)
