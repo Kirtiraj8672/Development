@@ -18,6 +18,11 @@ app.use("/posts" , posts);
 const session = required("express-session");
 app.use(session({ secret : "mysupersecretstring" }));
 
+//test route  (Session)
+app.get("/test" , (req,res) => {
+    
+});
+
 
 
 
