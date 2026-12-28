@@ -35,7 +35,7 @@ app.get("/register" , (req,res) => {
 });
 
 app.get("/hello" ,(req,res) => {
-    res.send(`hello`);
+    res.send(`hello ${}`);
 })
 
 
