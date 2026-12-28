@@ -16,6 +16,7 @@ app.use("/posts" , posts);
 
 //express session 
 const session = required("express-session");
+app.use(session())
 
 
 
