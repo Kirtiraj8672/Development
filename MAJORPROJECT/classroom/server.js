@@ -12,7 +12,7 @@ app.use("/posts" , posts);
 
 //using cookies parser 
 const cookieParser = require("cookie-parser");
-
+app.use(cookieParser());
 
 app.get("/getcookies" , (req,res) => {
     res.cookie("greet" , "Namaste");
