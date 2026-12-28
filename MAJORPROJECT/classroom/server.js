@@ -21,7 +21,10 @@ app.get("/getsignedcookie",(req,res) => {
     res.send("signed cookie send ")
 });
 
-//
+//this route will be used to verify signed cookie
+app.get("/verify" , (req,res) =>{
+    console.log(req.signedCookies);
+});
 
 app.get("/getcookies" , (req,res) => {
     res.cookie("greet" , "Namaste");
